@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🎟️ MovieBooking - Book Movie Tickets Online</title>
+
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        background-color: #f8f9fa;
+        font-family: "Poppins", sans-serif;
+      }
+
+      /* Navbar */
+      .navbar {
+        background: #212529;
+      }
+
+      .navbar-brand {
+        font-weight: 700;
+        font-size: 1.5rem;
+      }
+
+      /* Hero Section */
+      .hero {
+        background-image: url("/static/images/theater.png");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        color: white;
+        text-align: center;
+        padding: 120px 20px;
+        position: relative;
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(
+          0,
+          0,
+          0,
+          0.5
+        ); /* adds dark overlay for better text visibility */
+        z-index: 1;
+      }
+
+      .hero h1,
+      .hero p,
+      .hero a {
+        position: relative;
+        z-index: 2;
+      }
+
+      /* Movie Cards */
+      .card {
+        border: none;
+        border-radius: 15px;
+        transition: all 0.3s ease;
+        background: #ffffff;
+      }
+
+      .card img {
+        border-top-left-radius: 15px;
+        border-top-right-radius: 15px;
+        height: 350px;
+        object-fit: cover;
+      }
+
+      .card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+      }
+
+      .card-body h5 {
+        font-weight: 600;
+      }
+
+      .card-body p {
+        margin-bottom: 6px;
+      }
+
+      .price-tag {
+        color: #28a745;
+        font-weight: 700;
+      }
+
+      /* Section Title */
+      .section-title {
+        font-weight: 700;
+        text-align: center;
+        margin-bottom: 40px;
+        color: #343a40;
+      }
+
+      /* Footer */
+      footer {
+        background-color: #212529;
+        color: #f8f9fa;
+        padding: 15px 0;
+      }
+
+      footer small {
+        opacity: 0.85;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+      <div class="container">
+        <a class="navbar-brand" href="{{ url_for('home') }}">🎥 MovieBooking</a>
+        <div>
+          <a href="{{ url_for('home') }}" class="btn btn-outline-night me-2">
+            Home
+          </a>
+          <a href="{{ url_for('about') }}" class="btn btn-outline-night me-2">
+            About
+          </a>
+          <a href="{{ url_for('contact') }}" class="btn btn-outline-night">
+            Contact
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero -->
+    <div class="hero">
+      <h1>Welcome to MovieBooking 🎬</h1>
+      <p>Book your favorite movie tickets anytime, anywhere — hassle-free!</p>
+      <a href="#movies" class="btn btn-warning btn-lg mt-3"
+        >🎟️ Explore Movies</a
+      >
+    </div>
+
+    <!-- Now Showing -->
+    <div class="container mt-5 mb-5" id="movies">
+      <h2 class="section-title">Now Showing 🍿</h2>
+
+      <div class="row">
+        {% for movie in movies %}
+        <div class="col-md-3 mb-4">
+          <div class="card h-100 shadow-sm">
+            <a href="{{ url_for('movie_detail', movie_id=movie.id) }}">
+              <img
+                src="{{ movie.image }}"
+                class="card-img-top"
+                alt="{{ movie.title }}"
+              />
+            </a>
+            <div class="card-body text-center">
+              <h5 class="card-title">{{ movie.title }}</h5>
+              <p class="text-muted">{{ movie.genre }}</p>
+              <p class="price-tag">₹{{ movie.price }}</p>
+              <a
+                href="{{ url_for('movie_detail', movie_id=movie.id) }}"
+                class="btn btn-warning btn-sm mt-2"
+                >Book Now</a
+              >
+            </div>
+          </div>
+        </div>
+        {% else %}
+        <p class="text-center text-muted">No movies available right now!</p>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="text-center">
+      <small>© 2025 MovieBooking | Designed by Pranjali 🍿</small>
+    </footer>
+  </body>
+</html>
